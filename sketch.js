@@ -114,13 +114,16 @@ async function setup() {
       xsum = 0; // 歸零x座標，到畫布最左邊
     }
   }
-  // 加這行,存出 2000×1400 的 png
-  saveCanvas('門窗' + color_random, 'png');
   // 只畫一次
   noLoop();
 }
 
 function draw() { }
+
+// 按 S 才存圖。原本畫完就自動存，訪客一打開網頁就會被下載檔案
+function keyPressed() {
+  if (key === 's' || key === 'S') saveCanvas('tiny-tin-house', 'png');
+}
 
 // _x: 起始x座標, _y: 起始y座標, _xCount: x方向點點排數, _yCount: y方向點點排數, _xSpan: x方向間距, _ySpan: y方向間距, _R: 點點大小
 function RJ_rect(_x, _y, _xCount, _yCount, _xSpan, _ySpan, _R) {
