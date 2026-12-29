@@ -21,3 +21,14 @@ canvas {
     top: 0;
     object-fit: contain;
 }
+
+/* 畫面上只有圖樣，標題留給螢幕報讀器與搜尋引擎 */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
